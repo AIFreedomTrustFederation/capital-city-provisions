@@ -1,6 +1,6 @@
 {
   "repo": "capital-city-provisions",
-  "path": "/data/data/com.termux/files/home/AIFT/capital-city-provisions",
+  "path": "${AIFT_WORKSPACE}/capital-city-provisions",
   "capabilities": [
     {
       "name": "status",

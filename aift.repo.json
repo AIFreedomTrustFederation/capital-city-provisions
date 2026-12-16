@@ -3,11 +3,12 @@
   "name": "capital-city-provisions",
   "layer": "applied-business",
   "role": "applied federation business model and real-world provisions system",
-  "workspacePath": "/data/data/com.termux/files/home/AIFT/capital-city-provisions",
+  "workspacePath": "${AIFT_WORKSPACE}/capital-city-provisions",
   "federation": {
     "workspace": "AIFT",
-    "controlPlane": "/data/data/com.termux/files/home/AIFT/aift-os.sh",
-    "manifest": "/data/data/com.termux/files/home/AIFT/manifests/workspace.json"
+    "controlPlane": "${AIFT_WORKSPACE}/aift-os.sh",
+    "manifest": "${AIFT_WORKSPACE}/manifests/workspace.json",
+    "workspaceDefault": "$HOME/AIFT"
   },
   "commands": {
     "status": "git status --short",
@@ -19,5 +20,78 @@
     "inspectable": true,
     "sovereignByDefault": true,
     "aiBehindProviderInterfaces": true
+  },
+  "module": {
+    "id": "federation:module:aift.capital-city",
+    "kind": "applied-business",
+    "revision": {
+      "binding": "exact-git-head",
+      "recordedBy": "AIFT-OS registry observed_head; acceptance receipts name the exact head they tested"
+    },
+    "provides": [
+      "federation:capability:aift.capital-city.storefront"
+    ],
+    "requires": [],
+    "dependencies": {
+      "native": [],
+      "external": [
+        {
+          "name": "npm registry",
+          "kind": "package-registry",
+          "purpose": "dependency install (lockfile pinned)",
+          "required": true
+        },
+        {
+          "name": "GitHub Actions",
+          "kind": "ci",
+          "purpose": "hosted verification; the same gates run locally",
+          "required": false
+        }
+      ]
+    },
+    "lifecycle": {
+      "install": "npm ci",
+      "typecheck": "npm run typecheck",
+      "lint": "npm run lint",
+      "build": "npm run build",
+      "start": "npm start",
+      "verify": "npm run verify"
+    },
+    "resources": {
+      "runtimes": [
+        {
+          "name": "node",
+          "version": ">=22"
+        }
+      ],
+      "network": "install-only",
+      "secrets": [],
+      "permissions": []
+    },
+    "offline": {
+      "operable": "partial",
+      "detail": "Verification is local; the live storefront depends on its hosted data and mail services."
+    },
+    "recovery": {
+      "source": "Re-clone the default branch from GitHub or any federation git mirror; all source is in git.",
+      "verifyAfterRestore": "lifecycle.verify"
+    },
+    "acceptance": {
+      "gates": [
+        {
+          "id": "verify",
+          "command": "lifecycle.verify",
+          "kind": "executable"
+        }
+      ],
+      "ledger": "AIFT-OS:registry/acceptance-baseline.json",
+      "classification": [
+        "verified",
+        "partial",
+        "failed",
+        "unverified"
+      ]
+    },
+    "visibility": "public"
   }
 }
